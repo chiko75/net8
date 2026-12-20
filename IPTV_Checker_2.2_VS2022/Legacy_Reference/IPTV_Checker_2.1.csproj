@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>IPTV_Checker_2.0</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net452</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="b0494a1f-4bd3-rXuzzA4DuzdpoFQY1YsYOQ__" />
+    <None Remove="b0494a1f-4bd3-SNOURwXlV3LcTJZ9WG3JhA__" />
+    <None Remove="b0494a1f-4bd3-7gzPbaFV5rkYhyefPReAyA__" />
+    <None Remove="uP8i1rAZuQ7ippg10w.3yk0naUN8rskc8mHwZ" />
+    <EmbeddedResource Include="b0494a1f-4bd3-rXuzzA4DuzdpoFQY1YsYOQ__" LogicalName="b0494a1f-4bd3-rXuzzA4DuzdpoFQY1YsYOQ==" />
+    <EmbeddedResource Include="b0494a1f-4bd3-SNOURwXlV3LcTJZ9WG3JhA__" LogicalName="b0494a1f-4bd3-SNOURwXlV3LcTJZ9WG3JhA==" />
+    <EmbeddedResource Include="b0494a1f-4bd3-7gzPbaFV5rkYhyefPReAyA__" LogicalName="b0494a1f-4bd3-7gzPbaFV5rkYhyefPReAyA==" />
+    <EmbeddedResource Include="uP8i1rAZuQ7ippg10w.3yk0naUN8rskc8mHwZ" LogicalName="uP8i1rAZuQ7ippg10w.3yk0naUN8rskc8mHwZ" />
+    <ApplicationDefinition Remove="IPTV_Checker_2._0\App.xaml" />
+    <ApplicationDefinition Include="IPTV_Checker_2._0\App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
+    <Page Remove="IPTV_Checker_2._0\AboutWindow.xaml" />
+    <Page Remove="IPTV_Checker_2._0\AddTextWindow.xaml" />
+    <Page Remove="IPTV_Checker_2._0\MainWindow.xaml" />
+    <Page Remove="IPTV_Checker_2._0\RenameWindow.xaml" />
+    <Page Remove="IPTV_Checker_2._0\SettingsWindow.xaml" />
+    <Page Include="IPTV_Checker_2._0\AboutWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="aboutwindow.xaml" />
+    <Page Include="IPTV_Checker_2._0\AddTextWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="addtextwindow.xaml" />
+    <Page Include="IPTV_Checker_2._0\MainWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mainwindow.xaml" />
+    <Page Include="IPTV_Checker_2._0\RenameWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="renamewindow.xaml" />
+    <Page Include="IPTV_Checker_2._0\SettingsWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="settingswindow.xaml" />
+    <Resource Remove="icon.ico" />
+    <Resource Include="icon.ico" LogicalName="icon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Recovery.Core\Recovery.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MaterialDesignThemes" Version="2.5.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+</Project>

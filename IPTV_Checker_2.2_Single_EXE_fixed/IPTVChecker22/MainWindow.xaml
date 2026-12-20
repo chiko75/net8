@@ -1,0 +1,52 @@
+<Window x:Class="IPTVChecker22.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="IPTV Checker 2.2" Height="760" Width="1180" MinHeight="520" MinWidth="850"
+        WindowStartupLocation="CenterScreen">
+  <DockPanel Margin="10">
+    <StackPanel DockPanel.Dock="Top">
+      <WrapPanel VerticalAlignment="Center">
+        <Button Content="Открыть M3U/M3U8" Click="Open_Click" />
+        <Button Content="Сохранить M3U8" Click="Save_Click" />
+        <Button Content="Добавить URL" Click="Add_Click" />
+        <Button x:Name="CheckButton" Content="Проверить" Click="Check_Click" />
+        <Button x:Name="StopButton" Content="Остановить" Click="Stop_Click" IsEnabled="False" />
+        <Button Content="Удалить выбранные" Click="DeleteSelected_Click" />
+        <Button Content="Очистить" Click="Clear_Click" />
+        <Button Content="Настройки" Click="Settings_Click" />
+      </WrapPanel>
+      <WrapPanel Margin="4,6">
+        <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="4" />
+        <TextBox x:Name="SearchBox" Width="260" Margin="4" VerticalContentAlignment="Center" TextChanged="SearchBox_TextChanged" />
+        <TextBlock Text="Статус:" VerticalAlignment="Center" Margin="12,4,4,4" />
+        <ComboBox x:Name="StatusFilter" Width="150" Margin="4" SelectedIndex="0" SelectionChanged="StatusFilter_SelectionChanged">
+          <ComboBoxItem Content="Все" />
+          <ComboBoxItem Content="Online" />
+          <ComboBoxItem Content="Offline" />
+          <ComboBoxItem Content="Unchecked" />
+        </ComboBox>
+      </WrapPanel>
+    </StackPanel>
+    <StatusBar DockPanel.Dock="Bottom">
+      <StatusBarItem><TextBlock x:Name="TotalText" Text="Каналов: 0" /></StatusBarItem>
+      <Separator />
+      <StatusBarItem><TextBlock x:Name="OnlineText" Text="Online: 0" /></StatusBarItem>
+      <Separator />
+      <StatusBarItem><TextBlock x:Name="OfflineText" Text="Offline: 0" /></StatusBarItem>
+      <Separator />
+      <StatusBarItem><TextBlock x:Name="ProgressText" Text="Готово" /></StatusBarItem>
+      <StatusBarItem><ProgressBar x:Name="CheckProgress" Width="180" Height="14" Minimum="0" Maximum="100" /></StatusBarItem>
+    </StatusBar>
+    <DataGrid x:Name="ChannelsGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Extended"
+              SelectionUnit="FullRow" CanUserAddRows="False" ItemsSource="{Binding}" MouseDoubleClick="ChannelsGrid_MouseDoubleClick">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="№" Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=AlternationIndex}" Width="45" />
+        <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="2*" />
+        <DataGridTextColumn Header="Группа" Binding="{Binding GroupTitle}" Width="140" />
+        <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100" />
+        <DataGridTextColumn Header="Результат проверки" Binding="{Binding LastResult}" Width="220" />
+        <DataGridTextColumn Header="URL" Binding="{Binding Url}" Width="3*" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</Window>
